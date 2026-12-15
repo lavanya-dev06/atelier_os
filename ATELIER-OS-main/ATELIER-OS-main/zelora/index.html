@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F6F3EE" />
+  <title>ZELORA — Your Style. Your Wardrobe. Your AI Stylist.</title>
+  <meta
+    name="description"
+    content="ZELORA is an AI-powered personal fashion assistant that transforms your smartphone into an intelligent stylist—organize your wardrobe, discover outfits, and virtually try on looks."
+  />
+
+  <!-- Editorial Typography: Cormorant Garamond & Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/zelora-mark.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Scroll Progress Line -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Editorial Preloader -->
+  <div class="preloader" id="preloader" role="status" aria-label="Loading ZELORA">
+    <div class="preloader__inner">
+      <div class="preloader__brand">
+        <svg class="preloader__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+          <rect x="4" y="4" width="24" height="24" />
+          <path d="M9.5 10.5H22.5L9.5 21.5H22.5" />
+          <circle cx="22.5" cy="10.5" r="1.4" fill="currentColor" stroke="none" />
+          <circle cx="9.5" cy="21.5" r="1.4" fill="currentColor" stroke="none" />
+        </svg>
+        <span class="preloader__wordmark">ZELORA</span>
+      </div>
+      <div class="preloader__rule">
+        <div class="preloader__rule-fill" id="preloader-fill"></div>
+      </div>
+      <div class="preloader__meta">
+        <span>PERSONAL AI STYLIST</span>
+        <span id="preloader-counter">00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a href="#home" class="brand" aria-label="ZELORA Home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+          <rect x="4" y="4" width="24" height="24" />
+          <path d="M9.5 10.5H22.5L9.5 21.5H22.5" />
+          <circle cx="22.5" cy="10.5" r="1.4" fill="currentColor" stroke="none" />
+          <circle cx="9.5" cy="21.5" r="1.4" fill="currentColor" stroke="none" />
+        </svg>
+        <span class="brand__text">ZELORA</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#home" class="site-nav__link is-active" data-nav-target="home">HOME</a>
+        <a href="#how-it-works" class="site-nav__link" data-nav-target="how-it-works">HOW IT WORKS</a>
+        <a href="#features" class="site-nav__link" data-nav-target="features">FEATURES</a>
+        <a href="#technology" class="site-nav__link" data-nav-target="technology">TECHNOLOGY</a>
+        <a href="#about" class="site-nav__link" data-nav-target="about">ABOUT</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a href="#ecosystem" class="btn btn--nav">EXPLORE ZELORA</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu__backdrop" data-close-menu></div>
+    <div class="mobile-menu__panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-menu__header">
+        <span class="eyebrow eyebrow--light">ZELORA — MENU</span>
+        <button type="button" class="mobile-menu__close" id="menu-close" aria-label="Close navigation menu">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav class="mobile-menu__nav" aria-label="Mobile navigation">
+        <a href="#home" class="mobile-menu__link">
+          <span class="mobile-menu__index">01</span>
+          <span class="mobile-menu__label">HOME</span>
+        </a>
+        <a href="#how-it-works" class="mobile-menu__link">
+          <span class="mobile-menu__index">02</span>
+          <span class="mobile-menu__label">HOW IT WORKS</span>
+        </a>
+        <a href="#features" class="mobile-menu__link">
+          <span class="mobile-menu__index">03</span>
+          <span class="mobile-menu__label">FEATURES</span>
+        </a>
+        <a href="#technology" class="mobile-menu__link">
+          <span class="mobile-menu__index">04</span>
+          <span class="mobile-menu__label">TECHNOLOGY</span>
+        </a>
+        <a href="#about" class="mobile-menu__link">
+          <span class="mobile-menu__index">05</span>
+          <span class="mobile-menu__label">ABOUT</span>
+        </a>
+      </nav>
+      <div class="mobile-menu__footer">
+        <a href="#ecosystem" class="btn btn--light btn--full mobile-menu__cta">EXPLORE ZELORA</a>
+        <p class="mobile-menu__tagline">YOUR STYLE. YOUR WARDROBE. YOUR AI STYLIST.</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- =====================================================================
+         SECTION 01 — CINEMATIC HERO
+         ===================================================================== -->
+    <section class="hero" id="home" data-theme="light">
+      <div class="hero__media" aria-hidden="true">
+        <img
+          src="assets/images/hero-zelora.jpg"
+          alt="Stylish young adult wearing an ivory structured overshirt, cream knit tee, and dark charcoal tailored trousers in a sunlit limestone gallery"
+          class="hero__img"
+          fetchpriority="high"
+        />
+        <div class="hero__scrim"></div>
+      </div>
+
+      <div class="container hero__container">
+        <div class="hero__content">
+          <p class="eyebrow hero__eyebrow">THE FUTURE OF PERSONAL STYLING</p>
+
+          <h1 class="hero__title" aria-label="Your Style. Reimagined.">
+            <span class="line-clip"><span class="line-inner">YOUR STYLE.</span></span>
+            <span class="line-clip"><span class="line-inner"><em>REIMAGINED.</em></span></span>
+          </h1>
+
+          <p class="hero__subtitle">
+            Meet your personal AI stylist. Organize your wardrobe, discover effortless outfit combinations and virtually try on new looks — all from your smartphone.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#ecosystem" class="btn btn--primary">
+              <span>DISCOVER ZELORA</span>
+              <i data-lucide="arrow-down-right" aria-hidden="true"></i>
+            </a>
+            <a href="#features" class="btn btn--ghost">
+              <span>EXPLORE FEATURES</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__bottom">
+        <div class="container hero__bottom-inner">
+          <span class="hero__bottom-label">A NEW WAY TO EXPERIENCE FASHION.</span>
+          <a href="#problem" class="scroll-indicator" aria-label="Scroll to The Problem">
+            <span class="scroll-indicator__text">SCROLL</span>
+            <span class="scroll-indicator__track" aria-hidden="true">
+              <span class="scroll-indicator__thumb"></span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 02 — THE PROBLEM
+         ===================================================================== -->
+    <section class="section problem" id="problem" data-theme="light">
+      <div class="container">
+        <div class="problem__header" data-reveal>
+          <p class="eyebrow">01 / THE EVERYDAY FASHION PROBLEM</p>
+          <h2 class="headline-lg">
+            YOUR WARDROBE IS FULL.<br />
+            <em>BUT WHAT SHOULD YOU WEAR?</em>
+          </h2>
+          <p class="lead">
+            Choosing an outfit every day should feel effortless. Yet coordinating clothes, remembering combinations and visualizing new purchases often turns a simple decision into a time-consuming task.
+          </p>
+        </div>
+
+        <div class="problem__grid">
+          <article class="problem-card" data-problem-card>
+            <figure class="problem-card__media" data-clip-reveal>
+              <img
+                src="assets/images/problem-wardrobe.jpg"
+                alt="Packed minimalist wardrobe rack with shirts and coats on wooden hangers"
+                loading="lazy"
+                class="parallax-img"
+              />
+            </figure>
+            <div class="problem-card__body">
+              <span class="problem-card__num">01</span>
+              <h3 class="problem-card__title">01 — THE DAILY DILEMMA</h3>
+              <p class="problem-card__desc">Too many clothes, but no clear idea of what to wear.</p>
+            </div>
+          </article>
+
+          <article class="problem-card" data-problem-card>
+            <figure class="problem-card__media" data-clip-reveal>
+              <img
+                src="assets/images/problem-combinations.jpg"
+                alt="Black leather jacket and clothing laid across white linen bedding while deciding an outfit"
+                loading="lazy"
+                class="parallax-img"
+              />
+            </figure>
+            <div class="problem-card__body">
+              <span class="problem-card__num">02</span>
+              <h3 class="problem-card__title">02 — THE STYLE CONFUSION</h3>
+              <p class="problem-card__desc">Finding matching colours, clothing combinations and suitable outfits can be difficult.</p>
+            </div>
+          </article>
+
+          <article class="problem-card" data-problem-card>
+            <figure class="problem-card__media" data-clip-reveal>
+              <img
+                src="assets/images/problem-shopping.jpg"
+                alt="Person holding a smartphone while browsing fashion purchases"
+                loading="lazy"
+                class="parallax-img"
+              />
+            </figure>
+            <div class="problem-card__body">
+              <span class="problem-card__num">03</span>
+              <h3 class="problem-card__title">03 — THE ONLINE SHOPPING GUESS</h3>
+              <p class="problem-card__desc">Buying new clothes without knowing how they will look on you or match your existing wardrobe.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 03 — INTRODUCING ZELORA (DARK)
+         ===================================================================== -->
+    <section class="section section--dark intro-zelora" id="features" data-theme="dark">
+      <div class="container">
+        <div class="intro-zelora__header" data-reveal>
+          <p class="eyebrow eyebrow--accent">02 / YOUR PERSONAL AI STYLIST</p>
+          <h2 class="headline-xl headline-xl--light">
+            NOT JUST A WARDROBE.<br />
+            <em>A WARDROBE THAT THINKS WITH YOU.</em>
+          </h2>
+          <p class="lead lead--light intro-zelora__lead">
+            ZELORA understands the clothes you own, learns your fashion preferences and helps you discover outfits that match your lifestyle.
+          </p>
+        </div>
+
+        <div class="phone-stage">
+          <!-- Floating UI Panel: Digital Wardrobe -->
+          <aside class="float-card float-card--tl" data-parallax="-45" aria-label="Wardrobe Summary">
+            <div class="float-card__head">
+              <span>MY WARDROBE</span>
+              <span>42 ITEMS</span>
+            </div>
+            <div class="float-card__swatches">
+              <span class="tone-dot" style="--tone:#EAE5DA" title="Ivory"></span>
+              <span class="tone-dot" style="--tone:#191919" title="Charcoal"></span>
+              <span class="tone-dot" style="--tone:#987B5A" title="Camel Bronze"></span>
+              <span class="tone-dot" style="--tone:#465362" title="Indigo Denim"></span>
+            </div>
+            <p class="float-card__meta">TOPS · DENIM · OUTERWEAR · FOOTWEAR</p>
+          </aside>
+
+          <!-- Floating UI Panel: Outfit Match -->
+          <aside class="float-card float-card--tr" data-parallax="-65" aria-label="Outfit Recommendation Match">
+            <div class="float-card__head">
+              <span>TODAY'S SUGGESTION</span>
+              <span>CONCEPT</span>
+            </div>
+            <p class="float-card__quote">“Pair your cream overshirt with black tailored trousers &amp; ivory sneakers.”</p>
+            <div class="float-card__tags">
+              <span>22°C MILD</span>
+              <span>SMART CASUAL</span>
+            </div>
+          </aside>
+
+          <!-- Floating UI Panel: Virtual Try-On -->
+          <aside class="float-card float-card--bl" data-parallax="38" aria-label="Try-On Landmark Preview">
+            <div class="float-card__head">
+              <span>TRY-ON ALIGNMENT</span>
+              <span>MEDIAPIPE</span>
+            </div>
+            <svg class="float-card__pose" viewBox="0 0 120 68" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <circle cx="60" cy="14" r="5" />
+              <path d="M36 28L60 22L84 28" stroke="#987B5A" />
+              <path d="M60 22V48" />
+              <path d="M46 64L60 48L74 64" />
+              <circle cx="36" cy="28" r="2.2" fill="#987B5A" stroke="none" />
+              <circle cx="84" cy="28" r="2.2" fill="#987B5A" stroke="none" />
+            </svg>
+            <p class="float-card__meta">GARMENT FIT OVERLAY · INTERFACE PREVIEW</p>
+          </aside>
+
+          <!-- Central Smartphone Hardware Mockup -->
+          <div class="phone-device" data-phone-reveal>
+            <div class="phone-device__frame" role="region" aria-label="ZELORA Mobile Application Mockup">
+              <div class="phone-device__screen">
+                <div class="phone-device__island" aria-hidden="true"></div>
+
+                <div class="zapp-topbar">
+                  <span class="zapp-topbar__logo">ZELORA</span>
+                  <span class="zapp-topbar__badge">APP PREVIEW</span>
+                </div>
+
+                <div class="zapp-tabs" role="tablist" aria-label="ZELORA smartphone interface views">
+                  <button type="button" class="zapp-tab is-active" role="tab" aria-selected="true" data-zapp-tab="wardrobe">WARDROBE</button>
+                  <button type="button" class="zapp-tab" role="tab" aria-selected="false" data-zapp-tab="outfit">OUTFIT</button>
+                  <button type="button" class="zapp-tab" role="tab" aria-selected="false" data-zapp-tab="tryon">TRY-ON</button>
+                  <button type="button" class="zapp-tab" role="tab" aria-selected="false" data-zapp-tab="chat">STYLIST</button>
+                </div>
+
+                <!-- View 1: Digital Wardrobe -->
+                <div class="zapp-view is-active" data-zapp-view="wardrobe">
+                  <div class="zapp-row-head">
+                    <span>DIGITAL WARDROBE</span>
+                    <span>6 CATEGORIES</span>
+                  </div>
+                  <div class="zapp-thumb-grid">
+                    <div class="zapp-thumb" data-phone-thumb>
+                      <div class="zapp-thumb__art zapp-thumb__art--tee"></div>
+                      <strong>WHITE TEE</strong>
+                      <span>BASICS</span>
+                    </div>
+                    <div class="zapp-thumb" data-phone-thumb>
+                      <div class="zapp-thumb__art zapp-thumb__art--shirt"></div>
+                      <strong>IVORY SHIRT</strong>
+                      <span>FORMAL</span>
+                    </div>
+                    <div class="zapp-thumb" data-phone-thumb>
+                      <div class="zapp-thumb__art zapp-thumb__art--jacket"></div>
+                      <strong>DENIM JACKET</strong>
+                      <span>OUTERWEAR</span>
+                    </div>
+                    <div class="zapp-thumb" data-phone-thumb>
+                      <div class="zapp-thumb__art zapp-thumb__art--jeans"></div>
+                      <strong>BLACK JEANS</strong>
+                      <span>BOTTOMS</span>
+                    </div>
+                  </div>
+                  <div class="zapp-foot-note">
+                    <span>DETECTED:</span>
+                    <span>NEUTRAL PALETTE · 18 LOOKS READY</span>
+                  </div>
+                </div>
+
+                <!-- View 2: Outfit Recommendation -->
+                <div class="zapp-view" data-zapp-view="outfit">
+                  <div class="zapp-row-head">
+                    <span>OUTFIT RECOMMENDATION</span>
+                    <span>CAMPUS · 22°C</span>
+                  </div>
+                  <div class="zapp-outfit-card">
+                    <div class="zapp-outfit-art" aria-label="Outfit pairing visual">
+                      <span class="zapp-swatch-block" style="background:#EAE5DC; color:#191919">TEE</span>
+                      <span class="zapp-swatch-block" style="background:#242422; color:#F6F3EE">JEANS</span>
+                      <span class="zapp-swatch-block" style="background:#987B5A; color:#171715">SNEAKERS</span>
+                    </div>
+                    <div class="zapp-outfit-card__meta">
+                      <strong>LOOK 01 — EVERYDAY CASUAL</strong>
+                      <span>Oversized White Tee + Black Jeans + Sneakers</span>
+                    </div>
+                  </div>
+                  <div class="zapp-foot-note">
+                    <span>MATCH SCORE:</span>
+                    <span>COORDINATED FROM YOUR CLOSET</span>
+                  </div>
+                </div>
+
+                <!-- View 3: Virtual Try-On Preview -->
+                <div class="zapp-view" data-zapp-view="tryon">
+                  <div class="zapp-row-head">
+                    <span>VIRTUAL TRY-ON PREVIEW</span>
+                    <span>CONCEPT</span>
+                  </div>
+                  <div class="zapp-tryon-box">
+                    <svg class="zapp-tryon-svg" viewBox="0 0 180 240" fill="none" stroke="currentColor" stroke-width="1.2" aria-label="Pose alignment wireframe">
+                      <line x1="90" y1="16" x2="90" y2="224" stroke-dasharray="3 4" opacity="0.3" />
+                      <circle cx="90" cy="40" r="10" />
+                      <path d="M52 72 L90 60 L128 72 L142 126 L124 130 L126 196 H54 L56 130 L38 126 Z" stroke="#987B5A" fill="rgba(152,123,90,0.14)" />
+                      <circle cx="52" cy="72" r="3" fill="#987B5A" stroke="none" />
+                      <circle cx="128" cy="72" r="3" fill="#987B5A" stroke="none" />
+                      <circle cx="56" cy="130" r="2.5" fill="#F6F3EE" stroke="none" />
+                      <circle cx="124" cy="130" r="2.5" fill="#F6F3EE" stroke="none" />
+                    </svg>
+                    <div class="zapp-tryon-badge">POSE LANDMARKS ACTIVE</div>
+                  </div>
+                  <div class="zapp-foot-note">
+                    <span>OVERLAY:</span>
+                    <span>TAILORED CAMEL COAT</span>
+                  </div>
+                </div>
+
+                <!-- View 4: AI Stylist Chat -->
+                <div class="zapp-view" data-zapp-view="chat">
+                  <div class="zapp-row-head">
+                    <span>AI STYLIST ASSISTANT</span>
+                    <span>VOICE READY</span>
+                  </div>
+                  <div class="zapp-chat-stack">
+                    <div class="zapp-bubble zapp-bubble--user">What should I wear to college tomorrow?</div>
+                    <div class="zapp-bubble zapp-bubble--ai">Try your white oversized T-shirt with black jeans and white sneakers for a balanced everyday look.</div>
+                    <div class="zapp-bubble zapp-bubble--user">Show me something more stylish.</div>
+                    <div class="zapp-bubble zapp-bubble--ai">Layer your denim jacket for sharper structure.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 04 — TWO WORLDS, ONE PERSONAL STYLIST
+         ===================================================================== -->
+    <section class="section ecosystem" id="ecosystem" data-theme="light">
+      <div class="container">
+        <div class="ecosystem__header" data-reveal>
+          <p class="eyebrow">03 / YOUR FASHION ECOSYSTEM</p>
+          <h2 class="headline-lg">
+            WHAT YOU OWN.<br />
+            WHAT YOU WANT.<br />
+            <em>ONE SMARTER WARDROBE.</em>
+          </h2>
+        </div>
+
+        <div class="ecosystem__split">
+          <!-- PANEL 01 — MY WARDROBE -->
+          <article class="world-panel" data-reveal>
+            <div class="world-panel__top">
+              <span class="world-panel__tag">PANEL 01 — MY WARDROBE</span>
+              <h3 class="world-panel__title">
+                YOUR CLOTHES.<br />
+                YOUR POSSIBILITIES.
+              </h3>
+              <p class="world-panel__desc">
+                Capture your existing clothes and build your personal digital wardrobe. ZELORA uses computer vision to recognize clothing categories, colours and visual characteristics, organizing everything into one accessible collection.
+              </p>
+            </div>
+
+            <figure class="world-panel__media" data-clip-reveal>
+              <img
+                src="assets/images/world-wardrobe.jpg"
+                alt="Organized personal wardrobe row of tees, shirts, and jackets on hangers"
+                loading="lazy"
+                class="parallax-img"
+              />
+            </figure>
+
+            <!-- Interactive Digital Wardrobe Category Explorer -->
+            <div class="wardrobe-ui">
+              <div class="wardrobe-ui__bar">
+                <span>DIGITAL WARDROBE INVENTORY (PREVIEW)</span>
+                <span id="wardrobe-count">7 CATEGORIES</span>
+              </div>
+              <div class="wardrobe-cats" role="group" aria-label="Wardrobe clothing categories">
+                <button type="button" class="cat-pill is-active" data-wcat="T-shirts">T-SHIRTS</button>
+                <button type="button" class="cat-pill" data-wcat="Shirts">SHIRTS</button>
+                <button type="button" class="cat-pill" data-wcat="Jeans">JEANS</button>
+                <button type="button" class="cat-pill" data-wcat="Trousers">TROUSERS</button>
+                <button type="button" class="cat-pill" data-wcat="Jackets">JACKETS</button>
+                <button type="button" class="cat-pill" data-wcat="Shoes">SHOES</button>
+                <button type="button" class="cat-pill" data-wcat="Accessories">ACCESSORIES</button>
+              </div>
+              <div class="wardrobe-ui__detail" id="wardrobe-detail">
+                <div><span>CATEGORY</span><strong id="wcat-name">T-SHIRTS</strong></div>
+                <div><span>DETECTED ITEMS</span><strong id="wcat-items">8 ITEMS · IVORY, BLACK, STONE</strong></div>
+                <div><span>PAIRINGS</span><strong id="wcat-pairs">14 OUTFIT MATCHES</strong></div>
+              </div>
+            </div>
+
+            <div class="world-panel__cta">
+              <a href="#outfit-intelligence" class="btn btn--primary">
+                <span>EXPLORE MY WARDROBE</span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Animated Bridge Connecting Both Worlds -->
+          <div class="ecosystem__bridge" aria-hidden="true">
+            <div class="bridge-line">
+              <span class="bridge-line__pulse"></span>
+            </div>
+            <div class="bridge-node">
+              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2">
+                <circle cx="18" cy="18" r="16" />
+                <path d="M11 18H25M20 13L25 18L20 23" />
+                <path d="M16 13L11 18L16 23" opacity="0.45" />
+              </svg>
+              <span>UNIFIED SYNERGY</span>
+            </div>
+            <div class="bridge-line">
+              <span class="bridge-line__pulse bridge-line__pulse--reverse"></span>
+            </div>
+          </div>
+
+          <!-- PANEL 02 — EXPLORE & SHOP -->
+          <article class="world-panel" data-reveal>
+            <div class="world-panel__top">
+              <span class="world-panel__tag">PANEL 02 — EXPLORE &amp; SHOP</span>
+              <h3 class="world-panel__title">
+                DISCOVER<br />
+                <em>WHAT'S NEXT.</em>
+              </h3>
+              <p class="world-panel__desc">
+                Explore new fashion products and discover pieces that complement your existing wardrobe. ZELORA helps you evaluate new clothing based on your style, budget and available combinations.
+              </p>
+            </div>
+
+            <figure class="world-panel__media" data-clip-reveal>
+              <img
+                src="assets/images/world-shop.jpg"
+                alt="Curated bronze outerwear jacket displayed on a minimalist hanger"
+                loading="lazy"
+                class="parallax-img"
+              />
+            </figure>
+
+            <!-- Interactive Online Catalog & Comparison Preview -->
+            <div class="shop-ui">
+              <div class="shop-ui__bar">
+                <span>CATALOG COMPATIBILITY PREVIEW</span>
+                <span>CURATED DEMO</span>
+              </div>
+              <div class="shop-items" role="group" aria-label="Sample fashion catalog items">
+                <button type="button" class="shop-chip is-active" data-shop-item="jacket">FASHION JACKETS</button>
+                <button type="button" class="shop-chip" data-shop-item="shoes">SHOES</button>
+                <button type="button" class="shop-chip" data-shop-item="shirts">SHIRTS</button>
+              </div>
+              <div class="shop-comparison" id="shop-comparison">
+                <div><span>SELECTED PIECE</span><strong id="shop-title">BRONZE STRUCTURED BOMBER</strong></div>
+                <div><span>WARDROBE SYNERGY</span><strong id="shop-synergy">PAIRS WITH YOUR BLACK JEANS &amp; WHITE TEE</strong></div>
+                <div><span>BUDGET FIT</span><strong id="shop-budget">MATCHES STYLE PROFILE · +6 NEW OUTFITS</strong></div>
+              </div>
+            </div>
+
+            <div class="world-panel__cta">
+              <a href="#try-on" class="btn btn--ghost">
+                <span>DISCOVER NEW STYLES</span>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 05 — AI OUTFIT INTELLIGENCE
+         ===================================================================== -->
+    <section class="section outfit-ai" id="outfit-intelligence" data-theme="light">
+      <div class="container">
+        <div class="outfit-ai__top">
+          <div class="section-header" data-reveal>
+            <p class="eyebrow">04 / PERSONALIZED STYLE</p>
+            <h2 class="headline-lg">
+              EVERY PIECE.<br />
+              <em>A NEW POSSIBILITY.</em>
+            </h2>
+            <p class="lead">
+              ZELORA intelligently combines your clothing into outfits that fit your occasion, personal taste and daily lifestyle.
+            </p>
+          </div>
+
+          <div class="saved-counter" aria-live="polite">
+            <span class="saved-counter__label">SAVED LOOKS</span>
+            <strong class="saved-counter__value" id="saved-count">00</strong>
+          </div>
+        </div>
+
+        <!-- Recommendation Preference Bar -->
+        <div class="stylist-bar" data-reveal aria-label="Outfit recommendation preference preview">
+          <div class="stylist-bar__control">
+            <label for="pref-occasion">OCCASION</label>
+            <select id="pref-occasion">
+              <option value="casual">Everyday / Campus</option>
+              <option value="formal">Office / Meeting</option>
+              <option value="evening">Evening / Dinner</option>
+            </select>
+          </div>
+          <div class="stylist-bar__control">
+            <label for="pref-weather">WEATHER</label>
+            <select id="pref-weather">
+              <option value="mild">22°C — Mild Daylight</option>
+              <option value="crisp">15°C — Crisp Breeze</option>
+              <option value="cool">12°C — Evening Chill</option>
+            </select>
+          </div>
+          <div class="stylist-bar__control">
+            <label for="pref-style">PREFERRED STYLE</label>
+            <select id="pref-style">
+              <option value="relaxed">Minimal Relaxed</option>
+              <option value="tailored">Sharp Tailored</option>
+              <option value="elevated">Elevated Layering</option>
+            </select>
+          </div>
+          <div class="stylist-bar__result">
+            <span>OUTFIT SUGGESTION</span>
+            <strong id="pref-suggestion">LOOK 01 — EVERYDAY CASUAL: White tee, jeans &amp; clean sneakers.</strong>
+          </div>
+        </div>
+
+        <!-- Three Curated Outfit Examples -->
+        <div class="looks-grid">
+          <article class="look-card" data-look-card data-look-key="casual">
+            <figure class="look-card__media" data-clip-reveal>
+              <img
+                src="assets/images/look-casual.jpg"
+                alt="Everyday casual look featuring white T-shirt, relaxed jeans, camel coat, and minimal sneakers"
+                loading="lazy"
+              />
+            </figure>
+            <div class="look-card__body">
+              <div class="look-card__meta">
+                <span>LOOK 01</span>
+                <span>EVERYDAY CASUAL</span>
+              </div>
+              <h3 class="look-card__title">EFFORTLESS DAYTIME BALANCE</h3>
+              <ul class="look-card__items">
+                <li>T-shirt</li>
+                <li>Jeans</li>
+                <li>Sneakers</li>
+              </ul>
+              <p class="look-card__explain">
+                Clean monochrome staples anchored by relaxed denim and crisp sneakers for all-day movement.
+              </p>
+              <button type="button" class="save-look-btn" data-save-look="look-01" aria-pressed="false">
+                <i data-lucide="bookmark" aria-hidden="true"></i>
+                <span>SAVE OUTFIT</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="look-card" data-look-card data-look-key="formal">
+            <figure class="look-card__media" data-clip-reveal>
+              <img
+                src="assets/images/look-formal.jpg"
+                alt="Smart formal look with tailored dark blazer, crisp white shirt, trousers, and classic watch"
+                loading="lazy"
+              />
+            </figure>
+            <div class="look-card__body">
+              <div class="look-card__meta">
+                <span>LOOK 02</span>
+                <span>SMART FORMAL</span>
+              </div>
+              <h3 class="look-card__title">ARCHITECTURAL TAILORING</h3>
+              <ul class="look-card__items">
+                <li>Shirt</li>
+                <li>Trousers</li>
+                <li>Formal Shoes</li>
+              </ul>
+              <p class="look-card__explain">
+                Structured shoulders and crisp shirting calibrated for presentations, meetings, and formal events.
+              </p>
+              <button type="button" class="save-look-btn" data-save-look="look-02" aria-pressed="false">
+                <i data-lucide="bookmark" aria-hidden="true"></i>
+                <span>SAVE OUTFIT</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="look-card" data-look-card data-look-key="evening">
+            <figure class="look-card__media" data-clip-reveal>
+              <img
+                src="assets/images/look-evening.jpg"
+                alt="Evening style featuring tailored camel-bronze outerwear, dark fitted bottoms, and refined accessories"
+                loading="lazy"
+              />
+            </figure>
+            <div class="look-card__body">
+              <div class="look-card__meta">
+                <span>LOOK 03</span>
+                <span>EVENING STYLE</span>
+              </div>
+              <h3 class="look-card__title">REFINED AFTER-HOURS</h3>
+              <ul class="look-card__items">
+                <li>Jacket</li>
+                <li>Dark Jeans</li>
+                <li>Coordinated Accessories</li>
+              </ul>
+              <p class="look-card__explain">
+                Warm outerwear layered over sleek dark essentials with understated tonal hardware accents.
+              </p>
+              <button type="button" class="save-look-btn" data-save-look="look-03" aria-pressed="false">
+                <i data-lucide="bookmark" aria-hidden="true"></i>
+                <span>SAVE OUTFIT</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 06 — VIRTUAL TRY-ON EXPERIENCE (HERO TECH DARK)
+         ===================================================================== -->
+    <section class="section section--dark tryon" id="try-on" data-theme="dark">
+      <div class="container">
+        <div class="tryon__header" data-reveal>
+          <p class="eyebrow eyebrow--accent">05 / EXPERIENCE BEFORE YOU BUY</p>
+          <h2 class="headline-xl headline-xl--light">
+            SEE IT ON YOU.<br />
+            <em>BEFORE YOU CHOOSE.</em>
+          </h2>
+          <p class="lead lead--light">
+            ZELORA brings virtual fashion exploration to your smartphone. Select an outfit and use your camera to preview clothing through pose-aware garment overlays.
+          </p>
+        </div>
+
+        <div class="tryon__workspace" data-reveal>
+          <!-- Interactive Camera Concept Viewport -->
+          <div class="camera-stage" role="region" aria-label="Virtual Try-On Concept Preview">
+            <div class="camera-stage__hud-top">
+              <span class="hud-pill"><span class="hud-dot"></span> REAL-TIME CAMERA</span>
+              <span class="hud-pill">BODY POSE TRACKING</span>
+              <span class="hud-pill">VIRTUAL OUTFIT PREVIEW · CONCEPT</span>
+            </div>
+
+            <div class="camera-stage__viewport">
+              <img
+                src="assets/images/tryon-model.jpg"
+                alt="Person standing in front of studio camera for virtual outfit overlay concept preview"
+                loading="lazy"
+                class="camera-stage__img"
+              />
+
+              <!-- Dynamic Pose Landmarks & Garment Overlay SVG -->
+              <svg
+                class="tryon-svg"
+                id="tryon-svg"
+                viewBox="0 0 800 600"
+                fill="none"
+                aria-hidden="true"
+              >
+                <!-- Conceptual Garment Tint Silhouette -->
+                <path
+                  id="tryon-garment-shape"
+                  d="M352 138 L400 124 L448 138 L478 212 L462 346 L338 346 L322 212 Z"
+                  fill="#987B5A"
+                  fill-opacity="0.22"
+                  stroke="#F6F3EE"
+                  stroke-opacity="0.65"
+                  stroke-width="1.2"
+                  stroke-dasharray="5 4"
+                />
+
+                <!-- MediaPipe-style Body Pose Landmarks -->
+                <g class="pose-skeleton" stroke="#F6F3EE" stroke-opacity="0.72" stroke-width="1">
+                  <line x1="348" y1="145" x2="452" y2="145" />
+                  <line x1="348" y1="145" x2="328" y2="245" />
+                  <line x1="452" y1="145" x2="472" y2="245" />
+                  <line x1="358" y1="278" x2="442" y2="278" />
+                  <line x1="348" y1="145" x2="358" y2="278" />
+                  <line x1="452" y1="145" x2="442" y2="278" />
+                </g>
+
+                <g class="pose-nodes">
+                  <circle cx="400" cy="84" r="4" fill="#F6F3EE" />
+                  <circle cx="348" cy="145" r="5" fill="#987B5A" stroke="#F6F3EE" stroke-width="1" />
+                  <circle cx="452" cy="145" r="5" fill="#987B5A" stroke="#F6F3EE" stroke-width="1" />
+                  <circle cx="328" cy="245" r="4" fill="#F6F3EE" />
+                  <circle cx="472" cy="245" r="4" fill="#F6F3EE" />
+                  <circle cx="358" cy="278" r="4" fill="#987B5A" />
+                  <circle cx="442" cy="278" r="4" fill="#987B5A" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="camera-stage__hud-bottom">
+              <span>PRODUCT CONCEPT VISUALIZATION — NOT LIVE CAMERA INFERENCE</span>
+              <span id="tryon-fit-label">SHOULDER ALIGNMENT · LOCKED</span>
+            </div>
+          </div>
+
+          <!-- Try-On Variation Controls -->
+          <aside class="tryon-controls">
+            <div class="tryon-controls__block">
+              <span class="tryon-controls__label">SELECTED CLOTHING ITEM</span>
+              <h3 class="tryon-controls__item" id="tryon-item-name">TAILORED CAMEL OVERCOAT</h3>
+              <p class="tryon-controls__sub" id="tryon-item-meta">Structured wool blend · Matches your dark trousers</p>
+            </div>
+
+            <div class="tryon-controls__block">
+              <span class="tryon-controls__label">OUTFIT VARIATION CONTROLS</span>
+              <div class="tryon-nav-btns">
+                <button type="button" class="btn btn--ghost-light" id="tryon-prev">
+                  <i data-lucide="arrow-left" aria-hidden="true"></i>
+                  <span>PREVIOUS OUTFIT</span>
+                </button>
+                <button type="button" class="btn btn--ghost-light" id="tryon-next">
+                  <span>NEXT OUTFIT</span>
+                  <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="tryon-controls__block">
+              <span class="tryon-controls__label">COLOUR SELECTION</span>
+              <div class="colour-picker" role="group" aria-label="Garment colour options">
+                <button type="button" class="colour-swatch is-active" style="--c:#987B5A" data-colour="#987B5A" data-colour-name="Camel Bronze" aria-label="Camel Bronze"></button>
+                <button type="button" class="colour-swatch" style="--c:#242421" data-colour="#242421" data-colour-name="Obsidian Charcoal" aria-label="Obsidian Charcoal"></button>
+                <button type="button" class="colour-swatch" style="--c:#EAE5DC" data-colour="#EAE5DC" data-colour-name="Warm Ivory" aria-label="Warm Ivory"></button>
+                <button type="button" class="colour-swatch" style="--c:#48544A" data-colour="#48544A" data-colour-name="Forest Olive" aria-label="Forest Olive"></button>
+              </div>
+              <p class="tryon-controls__colour-readout">ACTIVE TONE: <strong id="tryon-colour-name">Camel Bronze</strong></p>
+            </div>
+
+            <div class="tryon-controls__explain">
+              <span class="tryon-controls__label">HOW ALIGNMENT WORKS</span>
+              <p>
+                Using MediaPipe pose estimation, computer vision and garment alignment, ZELORA identifies body landmarks and positions selected clothing assets over the camera view.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 07 — YOUR AI FASHION STYLIST
+         ===================================================================== -->
+    <section class="section stylist-chat" id="ai-stylist" data-theme="light">
+      <div class="container">
+        <div class="stylist-chat__grid">
+          <div class="stylist-chat__info" data-reveal>
+            <p class="eyebrow">06 / CONVERSATIONAL INTELLIGENCE</p>
+            <h2 class="headline-lg">
+              JUST ASK.<br />
+              <em>YOUR STYLE ASSISTANT LISTENS.</em>
+            </h2>
+            <p class="lead">
+              Talk to your personal AI stylist naturally. Ask for outfit recommendations, explore alternatives and find combinations using your existing wardrobe.
+            </p>
+
+            <!-- Voice Interaction Demo Control -->
+            <div class="voice-box">
+              <button type="button" class="voice-btn" id="voice-toggle" aria-pressed="false">
+                <span class="voice-btn__icon">
+                  <i data-lucide="mic" aria-hidden="true"></i>
+                </span>
+                <span class="voice-btn__text" id="voice-btn-label">TEST VOICE INTERACTION PREVIEW</span>
+              </button>
+
+              <div class="voice-visualizer" id="voice-visualizer" aria-hidden="true">
+                <div class="sound-waves">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span class="voice-visualizer__status" id="voice-status">TAP MICROPHONE TO PREVIEW VOICE LISTENING</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conversational UI Mockup -->
+          <div class="chat-mockup" data-reveal>
+            <div class="chat-mockup__head">
+              <div class="chat-mockup__identity">
+                <span class="chat-dot"></span>
+                <span>ZELORA AI STYLIST · CONVERSATION PREVIEW</span>
+              </div>
+              <button type="button" class="chat-replay-btn" id="chat-replay">REPLAY DIALOGUE</button>
+            </div>
+
+            <div class="chat-thread" id="chat-thread">
+              <div class="chat-msg chat-msg--user" data-chat-msg>
+                <span class="chat-msg__sender">USER</span>
+                <p>“What should I wear to college tomorrow?”</p>
+              </div>
+
+              <div class="chat-msg chat-msg--ai" data-chat-msg>
+                <span class="chat-msg__sender">ZELORA</span>
+                <p>“Try your white oversized T-shirt with black jeans and white sneakers. It creates a relaxed, balanced everyday look.”</p>
+              </div>
+
+              <div class="chat-msg chat-msg--user" data-chat-msg>
+                <span class="chat-msg__sender">USER</span>
+                <p>“Show me something more stylish.”</p>
+              </div>
+
+              <div class="chat-msg chat-msg--ai" data-chat-msg>
+                <span class="chat-msg__sender">ZELORA</span>
+                <p>“Try adding your denim jacket. It gives the outfit more structure without losing its casual feel.”</p>
+              </div>
+
+              <div class="chat-msg chat-msg--user" data-chat-msg>
+                <span class="chat-msg__sender">USER</span>
+                <p>“Would a new black jacket work?”</p>
+              </div>
+
+              <div class="chat-msg chat-msg--ai" data-chat-msg>
+                <span class="chat-msg__sender">ZELORA</span>
+                <p>“Yes. It would complement your existing jeans and give you more outfit combinations.”</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 08 — HOW ZELORA WORKS
+         ===================================================================== -->
+    <section class="section timeline-sec" id="how-it-works" data-theme="light">
+      <div class="container">
+        <div class="timeline-sec__header" data-reveal>
+          <p class="eyebrow">07 / THE EXPERIENCE</p>
+          <h2 class="headline-lg">
+            FROM YOUR WARDROBE<br />
+            <em>TO YOUR NEXT LOOK.</em>
+          </h2>
+        </div>
+
+        <div class="timeline-wrap" id="workflow-timeline">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-track__fill" id="timeline-fill"></div>
+          </div>
+
+          <ol class="timeline-steps">
+            <li class="t-step" data-t-step>
+              <div class="t-step__marker" aria-hidden="true"><span></span></div>
+              <div class="t-step__icon">
+                <img src="assets/icons/step-01-capture.svg" alt="" width="40" height="40" loading="lazy" />
+              </div>
+              <span class="t-step__num">STEP 01</span>
+              <h3 class="t-step__title">CAPTURE</h3>
+              <p class="t-step__desc">Photograph your existing clothing.</p>
+            </li>
+
+            <li class="t-step" data-t-step>
+              <div class="t-step__marker" aria-hidden="true"><span></span></div>
+              <div class="t-step__icon">
+                <img src="assets/icons/step-02-organize.svg" alt="" width="40" height="40" loading="lazy" />
+              </div>
+              <span class="t-step__num">STEP 02</span>
+              <h3 class="t-step__title">ORGANIZE</h3>
+              <p class="t-step__desc">AI identifies clothing types, colours and styles.</p>
+            </li>
+
+            <li class="t-step" data-t-step>
+              <div class="t-step__marker" aria-hidden="true"><span></span></div>
+              <div class="t-step__icon">
+                <img src="assets/icons/step-03-discover.svg" alt="" width="40" height="40" loading="lazy" />
+              </div>
+              <span class="t-step__num">STEP 03</span>
+              <h3 class="t-step__title">DISCOVER</h3>
+              <p class="t-step__desc">Get outfit recommendations or explore new products.</p>
+            </li>
+
+            <li class="t-step" data-t-step>
+              <div class="t-step__marker" aria-hidden="true"><span></span></div>
+              <div class="t-step__icon">
+                <img src="assets/icons/step-04-tryon.svg" alt="" width="40" height="40" loading="lazy" />
+              </div>
+              <span class="t-step__num">STEP 04</span>
+              <h3 class="t-step__title">TRY ON</h3>
+              <p class="t-step__desc">Preview selected clothes through your smartphone camera.</p>
+            </li>
+
+            <li class="t-step" data-t-step>
+              <div class="t-step__marker" aria-hidden="true"><span></span></div>
+              <div class="t-step__icon">
+                <img src="assets/icons/step-05-save.svg" alt="" width="40" height="40" loading="lazy" />
+              </div>
+              <span class="t-step__num">STEP 05</span>
+              <h3 class="t-step__title">SAVE YOUR STYLE</h3>
+              <p class="t-step__desc">Save favourite outfits and build your personal style history.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 09 — POWERED BY YOUR PHONE
+         ===================================================================== -->
+    <section class="section phone-tech" id="technology" data-theme="light">
+      <div class="container">
+        <div class="phone-tech__grid">
+          <div class="phone-tech__visual" data-clip-reveal>
+            <figure class="editorial-frame editorial-frame--portrait">
+              <img
+                src="assets/images/phone-zelora.jpg"
+                alt="Sleek matte-black smartphone resting on travertine beside warm neutral style textures"
+                loading="lazy"
+                class="parallax-img"
+              />
+              <figcaption class="editorial-caption">
+                <span>MOBILE INTELLIGENCE</span>
+                <span>SMARTPHONE STYLING COMPANION</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="phone-tech__content">
+            <div class="section-header" data-reveal>
+              <p class="eyebrow">08 / MOBILE INTELLIGENCE</p>
+              <h2 class="headline-lg">
+                YOUR SMARTPHONE.<br />
+                <em>YOUR PERSONAL STYLIST.</em>
+              </h2>
+              <p class="lead">
+                ZELORA transforms the smartphone into an interactive fashion companion through its camera, processing capabilities, sensors and responsive display.
+              </p>
+            </div>
+
+            <div class="tech-list" data-reveal>
+              <article class="tech-row">
+                <span class="tech-row__num">01</span>
+                <div class="tech-row__body">
+                  <h3>01 — SMART CAMERA</h3>
+                  <p>Capture wardrobe items and enable virtual try-on.</p>
+                </div>
+              </article>
+              <article class="tech-row">
+                <span class="tech-row__num">02</span>
+                <div class="tech-row__body">
+                  <h3>02 — COMPUTER VISION</h3>
+                  <p>Analyze clothing images and extract visual characteristics.</p>
+                </div>
+              </article>
+              <article class="tech-row">
+                <span class="tech-row__num">03</span>
+                <div class="tech-row__body">
+                  <h3>03 — POSE ESTIMATION</h3>
+                  <p>Use MediaPipe to track body landmarks.</p>
+                </div>
+              </article>
+              <article class="tech-row">
+                <span class="tech-row__num">04</span>
+                <div class="tech-row__body">
+                  <h3>04 — VOICE INTERACTION</h3>
+                  <p>Communicate with your personal stylist.</p>
+                </div>
+              </article>
+              <article class="tech-row">
+                <span class="tech-row__num">05</span>
+                <div class="tech-row__body">
+                  <h3>05 — ON-DEVICE PROCESSING</h3>
+                  <p>Support responsive visual processing and local functionality where implemented.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 10 — WHO IS ZELORA FOR?
+         ===================================================================== -->
+    <section class="section audience" id="about" data-theme="light">
+      <div class="container">
+        <div class="audience__header" data-reveal>
+          <p class="eyebrow">09 / YOUR STYLE, YOUR WAY</p>
+          <h2 class="headline-lg">
+            MADE FOR EVERYDAY<br />
+            <em>SELF-EXPRESSION.</em>
+          </h2>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card" data-audience-card>
+            <figure class="audience-card__media">
+              <img
+                src="assets/images/audience-students.jpg"
+                alt="Student wearing a crisp white minimalist T-shirt and black casual trousers"
+                loading="lazy"
+              />
+            </figure>
+            <div class="audience-card__body">
+              <span class="audience-card__num">01</span>
+              <h3 class="audience-card__title">STUDENTS</h3>
+              <p class="audience-card__desc">Build stylish everyday outfits without spending unnecessarily.</p>
+            </div>
+          </article>
+
+          <article class="audience-card" data-audience-card>
+            <figure class="audience-card__media">
+              <img
+                src="assets/images/audience-professionals.jpg"
+                alt="Working professional in tailored suiting and crisp formal shirt"
+                loading="lazy"
+              />
+            </figure>
+            <div class="audience-card__body">
+              <span class="audience-card__num">02</span>
+              <h3 class="audience-card__title">WORKING PROFESSIONALS</h3>
+              <p class="audience-card__desc">Find suitable outfits for office days, meetings and events.</p>
+            </div>
+          </article>
+
+          <article class="audience-card" data-audience-card>
+            <figure class="audience-card__media">
+              <img
+                src="assets/images/audience-enthusiasts.jpg"
+                alt="Fashion enthusiast styled in draped ivory outerwear and charcoal dress"
+                loading="lazy"
+              />
+            </figure>
+            <div class="audience-card__body">
+              <span class="audience-card__num">03</span>
+              <h3 class="audience-card__title">FASHION ENTHUSIASTS</h3>
+              <p class="audience-card__desc">Explore combinations and discover personal style.</p>
+            </div>
+          </article>
+
+          <article class="audience-card" data-audience-card>
+            <figure class="audience-card__media">
+              <img
+                src="assets/images/audience-shoppers.jpg"
+                alt="Curated bronze sneaker and corduroy wardrobe texture for online shoppers"
+                loading="lazy"
+              />
+            </figure>
+            <div class="audience-card__body">
+              <span class="audience-card__num">04</span>
+              <h3 class="audience-card__title">ONLINE SHOPPERS</h3>
+              <p class="audience-card__desc">Preview new fashion choices and coordinate purchases with existing clothes.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 11 — FUTURE OF PERSONAL STYLING (DARK)
+         ===================================================================== -->
+    <section class="section section--dark future" id="future" data-theme="dark">
+      <div class="container">
+        <div class="future__grid">
+          <div class="future__copy" data-reveal>
+            <p class="eyebrow eyebrow--accent">10 / UNIFIED FASHION INTELLIGENCE</p>
+            <h2 class="headline-xl headline-xl--light">
+              FASHION SHOULD FEEL<br />
+              <em>PERSONAL.</em>
+            </h2>
+            <p class="lead lead--light">
+              ZELORA brings your wardrobe, shopping discoveries and personal styling experience together in one intelligent platform.
+            </p>
+          </div>
+
+          <div class="future-collage" data-reveal>
+            <figure class="future-collage__hero">
+              <img
+                src="assets/images/future-collage.jpg"
+                alt="Curated wool trench coat on minimalist clothing rack in architectural lighting"
+                loading="lazy"
+              />
+            </figure>
+
+            <div class="future-collage__tiles">
+              <div class="collage-tile" data-collage-tile>
+                <span>01</span>
+                <strong>DIGITAL WARDROBE</strong>
+                <p>Searchable everyday pieces</p>
+              </div>
+              <div class="collage-tile" data-collage-tile>
+                <span>02</span>
+                <strong>VIRTUAL TRY-ON</strong>
+                <p>Pose-aware outfit preview</p>
+              </div>
+              <div class="collage-tile" data-collage-tile>
+                <span>03</span>
+                <strong>OUTFIT COMBINATIONS</strong>
+                <p>Tailored daily pairing</p>
+              </div>
+              <div class="collage-tile" data-collage-tile>
+                <span>04</span>
+                <strong>AI STYLIST INTERFACE</strong>
+                <p>Natural text &amp; voice guidance</p>
+              </div>
+              <div class="collage-tile collage-tile--wide" data-collage-tile>
+                <span>05</span>
+                <strong>FASHION PRODUCT DISCOVERY</strong>
+                <p>New pieces matched directly to what you already own</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 12 — FINAL CALL TO ACTION & FOOTER (DARK)
+         ===================================================================== -->
+    <section class="section section--dark final-cta" id="contact" data-theme="dark">
+      <div class="final-cta__bg" aria-hidden="true">
+        <img
+          src="assets/images/cta-fabric.jpg"
+          alt="Flowing charcoal and champagne-bronze fabric in slow-motion chiaroscuro lighting"
+          class="final-cta__img"
+          loading="lazy"
+        />
+        <canvas class="final-cta__canvas" id="fabric-canvas"></canvas>
+        <div class="final-cta__scrim"></div>
+      </div>
+
+      <div class="container final-cta__container">
+        <div class="final-cta__content" data-reveal>
+          <p class="eyebrow eyebrow--accent">YOUR AI STYLIST AWAITS</p>
+          <h2 class="headline-xl headline-xl--light">
+            FIND YOUR LOOK.<br />
+            <em>OWN YOUR STYLE.</em>
+          </h2>
+          <p class="lead lead--light">
+            Your wardrobe has more possibilities than you think. Let ZELORA help you discover them.
+          </p>
+          <div class="final-cta__actions">
+            <button type="button" class="btn btn--light" data-open-modal="EARLY ACCESS">
+              <span>EXPLORE ZELORA</span>
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <div class="site-footer__brand">
+            <span class="site-footer__logo">ZELORA</span>
+            <p class="site-footer__tagline">YOUR PERSONAL AI FASHION ASSISTANT.</p>
+          </div>
+
+          <nav class="site-footer__nav" aria-label="Footer navigation">
+            <a href="#home">HOME</a>
+            <a href="#features">FEATURES</a>
+            <a href="#how-it-works">HOW IT WORKS</a>
+            <a href="#technology">TECHNOLOGY</a>
+            <a href="#contact" data-open-modal="CONTACT ZELORA">CONTACT</a>
+          </nav>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Showcase Access Modal -->
+  <div class="modal" id="zelora-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel">
+      <div class="modal__head">
+        <span class="eyebrow eyebrow--accent" id="modal-context">ZELORA PREVIEW</span>
+        <button type="button" class="modal__close" id="modal-close" aria-label="Close modal">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <h2 class="modal__title" id="modal-title">EXPLORE ZELORA</h2>
+      <p class="modal__desc">
+        This product launch experience showcases the ZELORA personal AI stylist concept. Enter your preferences below to preview the waitlist confirmation flow.
+      </p>
+
+      <form class="modal__form" id="zelora-form" novalidate>
+        <div class="field">
+          <label for="user-name">YOUR NAME</label>
+          <input type="text" id="user-name" name="name" placeholder="e.g. Aarav Mehta" required />
+        </div>
+        <div class="field">
+          <label for="user-email">EMAIL ADDRESS</label>
+          <input type="email" id="user-email" name="email" placeholder="you@domain.com" required />
+        </div>
+        <div class="field">
+          <label for="user-profile">PRIMARY STYLE NEED</label>
+          <select id="user-profile" name="profile">
+            <option value="Student">Student — Everyday Casual</option>
+            <option value="Working Professional">Working Professional — Smart Formal</option>
+            <option value="Fashion Enthusiast">Fashion Enthusiast — Creative Layering</option>
+            <option value="Online Shopper">Online Shopper — Virtual Try-On</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--light btn--full">PREVIEW WAITLIST ACCESS</button>
+      </form>
+
+      <div class="modal__success" id="modal-success" hidden>
+        <p class="eyebrow eyebrow--accent">PREVIEW CONFIRMED</p>
+        <h3>YOUR STYLE PROFILE IS READY.</h3>
+        <p id="modal-success-copy">
+          Thank you for exploring ZELORA. This front-end showcase demonstrates the onboarding flow without transmitting or storing personal data.
+        </p>
+        <button type="button" class="btn btn--ghost-light" data-close-modal>RETURN TO ZELORA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP, ScrollTrigger, Lenis & Lucide Icons -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script defer src="script.js"></script>
+</body>
+</html>
